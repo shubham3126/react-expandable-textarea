@@ -1,0 +1,93 @@
+.ext-root {
+  --ext-height: 40px;
+  --ext-bg: #ffffff;
+  --ext-text: #1f2937;
+  --ext-muted: #6b7280;
+  --ext-border: #9ca3af;
+  --ext-accent: #1d4ed8;
+  --ext-error: #b91c1c;
+  --ext-radius: 6px;
+  color: var(--ext-text);
+}
+.ext-label { display: block; margin-bottom: 4px; }
+.ext-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.ext-field { position: relative; height: var(--ext-height); }
+
+/* Also resets the browser's own [popover] styles. */
+.ext-surface {
+  box-sizing: border-box;
+  position: relative;
+  inset: auto;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--ext-border);
+  border-radius: var(--ext-radius);
+  background: var(--ext-bg);
+  color: inherit;
+}
+.ext-surface:focus-within {
+  border-color: var(--ext-accent);
+  box-shadow: 0 0 0 1px var(--ext-accent);
+}
+.ext-surface:has([aria-invalid="true"]) { border-color: var(--ext-error); }
+.ext-surface:has(:disabled) { opacity: 0.6; }
+.ext-surface[data-expanded] {
+  position: fixed;
+  z-index: 1000;
+  height: auto;
+  box-shadow: 0 0 0 1px var(--ext-accent), 0 8px 24px rgb(0 0 0 / 0.2);
+}
+
+.ext-textarea, .ext-preview {
+  box-sizing: border-box;
+  padding: 8px 12px;
+  font: inherit;
+  line-height: 22px;
+}
+.ext-textarea {
+  display: block;
+  flex: 0 1 auto;
+  width: 100%;
+  min-height: 0;
+  margin: 0;
+  border: 0;
+  outline: 0; /* The focus ring is on .ext-surface. */
+  background: transparent;
+  color: inherit;
+  resize: none;
+}
+.ext-surface:not([data-expanded]) .ext-textarea { height: 100%; overflow: hidden; }
+.ext-preview {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--ext-bg);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.ext-counter {
+  flex: none;
+  padding: 4px 12px;
+  color: var(--ext-muted);
+  font-size: 13px;
+  text-align: right;
+}
+
+/* Below 16px, iOS Safari zooms the page in on focus. */
+@media (pointer: coarse) {
+  .ext-textarea, .ext-preview { font-size: 16px; }
+}
